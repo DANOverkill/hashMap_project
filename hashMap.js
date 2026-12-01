@@ -67,6 +67,17 @@ class HashMap {
     }
   }
 
+  length() {
+    let lentgh = 0;
+    for (let i = 0; i < this.bucketArr.length; i++) {
+      let currentItem = this.bucketArr[i];
+      if (currentItem.size() > 0) {
+        lentgh += currentItem.size();
+      }
+    }
+    return lentgh;
+  }
+
   //printBucket, for now is just for testing.
   //I might keep it at some capacity once im done as a
   //way to visualise the whole array
