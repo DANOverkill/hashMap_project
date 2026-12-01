@@ -14,18 +14,24 @@ test.set("ice cream", "white");
 test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
-get("apple");
-has("hat");
-remove("kite");
+test.get("apple");
+test.has("hat");
+test.remove("kite");
 test.set("kite", "pink");
 
-length();
-keys();
-values();
-entries();
+console.log(
+  test.length(),
+  test.keys(),
+  test.values(),
+  test.entries(),
+  test.printArrayVisualizer(),
+);
 
 test.set("moon", "silver");
-length();
-keys();
-values();
-entries();
+console.log(
+  test.length(),
+  test.keys(),
+  test.values(),
+  test.entries(),
+  test.printArrayVisualizer(),
+);
