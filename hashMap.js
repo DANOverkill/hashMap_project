@@ -38,6 +38,20 @@ class HashMap {
     }
   }
 
+  get(key) {
+    let hash = this.hash(key);
+    let linkedList = this.bucketArr[hash];
+    if (linkedList.head() === undefined) return undefined;
+    else {
+      let index = linkedList.findIndex(key);
+      if (linkedList.contains(key)) return linkedList.at(index);
+      else return undefined;
+    }
+  }
+
+  //printBucket, for now is just for testing.
+  //I might keep it at some capacity once im done as a
+  //way to visualise the whole array
   printBucket() {
     this.bucketArr.forEach((bucket, index) => {
       console.log(`Bucket ${index}: ${bucket.toString()}`);
