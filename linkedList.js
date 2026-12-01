@@ -2,14 +2,6 @@ import Node from "./node.js";
 
 class LinkedList {
   #head = null;
-  hash = null;
-
-  getHash() {
-    return this.hash;
-  }
-  updateHash(newHash) {
-    this.hash = newHash;
-  }
 
   tail() {
     if (this.#head === null) return undefined;
@@ -74,7 +66,7 @@ class LinkedList {
     let count = 0;
     let current = this.#head;
     while (current !== null) {
-      if (current.value === key) {
+      if (current.key === key) {
         return count;
       } else {
         count++;
