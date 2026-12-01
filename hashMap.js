@@ -49,6 +49,24 @@ class HashMap {
     }
   }
 
+  has(key) {
+    let hash = this.hash(key);
+    let linkedList = this.bucketArr[hash];
+    if (linkedList.head() === undefined) return false;
+    else if (linkedList.contains(key)) return true;
+    else return false;
+  }
+
+  remove(key) {
+    if (!this.has(key)) return false;
+    else {
+      let linkedList = this.bucketArr[this.hash(key)];
+      let index = linkedList.findIndex(key);
+      linkedList.removeAt(index);
+      return true;
+    }
+  }
+
   //printBucket, for now is just for testing.
   //I might keep it at some capacity once im done as a
   //way to visualise the whole array
