@@ -149,3 +149,27 @@ test("Returns an empty array when the HashMap is empty", () => {
   expect(hashMap.values()).toEqual([]);
   expect(hashMap.entries()).toEqual([]);
 });
+
+//testing for growing the array when we reach the max load factor
+test("adding an entry after we have reached the maximum bucketArr size triggers growth", () => {
+  hashMap.set("Amanda", "Smallhorn");
+  hashMap.set("Rosana", "Nascimento");
+  hashMap.set("Vicky", "Nascimento");
+  hashMap.set("Pedro", "Bastos");
+  hashMap.set("Laura", "McLean");
+  hashMap.set("Raven", "Wright");
+  expect(hashMap.length()).toBe(12);
+  expect(hashMap.bucketArr.length).toBe(16);
+
+  hashMap.set("Raven", "Alison");
+  expect(hashMap.length()).toBe(12);
+  expect(hashMap.bucketArr.length).toBe(16);
+
+  hashMap.set("Jason", "McLean");
+  expect(hashMap.length()).toBe(13);
+  expect(hashMap.bucketArr.length).toBe(32);
+
+  expect(hashMap.get("Dan")).toBe("Nascimento");
+  expect(hashMap.get("Danielle")).toBe("Benisson");
+  expect(hashMap.get("Raven")).toBe("Alison");
+});
