@@ -23,18 +23,57 @@ class HashMap {
     }
   }
 
-  set(key, value) {
-    let hash = this.hash(key);
-    let linkedList = this.bucketArr[hash];
+  growBucketArr() {
+    let oldBucketArr = this.entries();
+    let newArr = [];
+    this.capacity = this.capacity * 2;
+    for (let i = 0; i < this.capacity; i++) {
+      newArr.push(new LinkedList());
+    }
+    this.bucketArr = newArr;
 
-    if (linkedList.head() === undefined) {
-      linkedList.append(key, value);
-    } else if (linkedList.findIndex(key) === -1) {
-      linkedList.append(key, value);
-    } else {
-      let currentItemIndex = linkedList.findIndex(key);
-      linkedList.removeAt(currentItemIndex);
-      linkedList.append(key, value);
+    oldBucketArr.forEach((element) => {
+      this.set(element[0], element[1]);
+    });
+  }
+
+  set(key, value) {
+    let growthTrigger = this.capacity * this.loadFactor;
+
+    if (this.length() < growthTrigger) {
+      let hash = this.hash(key);
+      let linkedList = this.bucketArr[hash];
+
+      if (linkedList.head() === undefined) {
+        linkedList.append(key, value);
+      } else if (linkedList.findIndex(key) === -1) {
+        linkedList.append(key, value);
+      } else {
+        let currentItemIndex = linkedList.findIndex(key);
+        linkedList.removeAt(currentItemIndex);
+        linkedList.append(key, value);
+      }
+    } else if (this.length() === growthTrigger) {
+      if (this.has(key)) {
+        let hash = this.hash(key);
+        let linkedList = this.bucketArr[hash];
+        let currentItemIndex = linkedList.findIndex(key);
+        linkedList.removeAt(currentItemIndex);
+        linkedList.append(key, value);
+      } else {
+        this.growBucketArr();
+        let hash = this.hash(key);
+        let linkedList = this.bucketArr[hash];
+        if (linkedList.head() === undefined) {
+          linkedList.append(key, value);
+        } else if (linkedList.findIndex(key) === -1) {
+          linkedList.append(key, value);
+        } else {
+          let currentItemIndex = linkedList.findIndex(key);
+          linkedList.removeAt(currentItemIndex);
+          linkedList.append(key, value);
+        }
+      }
     }
   }
 
@@ -137,17 +176,6 @@ class HashMap {
     this.bucketArr.forEach((bucket, index) => {
       console.log(`Bucket ${index}: ${bucket.toString()}`);
     });
-  }
-
-  growBucketArr() {
-    let newArr = [];
-    for (let i = 0; i < this.capacity; i++) {
-      //check each item from current bucketArr
-      //run it through the hash code with updated capacity
-      //push it into the newArr
-      newArr.push(new LinkedList());
-    }
-    this.bucketArr = newArr;
   }
 }
 
