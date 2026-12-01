@@ -78,10 +78,62 @@ class HashMap {
     return lentgh;
   }
 
-  //printBucket, for now is just for testing.
-  //I might keep it at some capacity once im done as a
-  //way to visualise the whole array
-  printBucket() {
+  clear() {
+    for (let i = 0; i < this.bucketArr.length; i++) {
+      let currentItem = this.bucketArr[i];
+      if (currentItem.size() > 0) {
+        for (let f = currentItem.size() - 1; f >= 0; f--) {
+          currentItem.removeAt(f);
+        }
+      }
+    }
+  }
+
+  keys() {
+    let array = [];
+    for (let i = 0; i < this.bucketArr.length; i++) {
+      let currentItem = this.bucketArr[i];
+      if (currentItem.size() > 0) {
+        for (let f = 0; f < currentItem.size(); f++) {
+          array.push(currentItem.getNode(f).key);
+        }
+      }
+    }
+    return array;
+  }
+
+  values() {
+    let array = [];
+    for (let i = 0; i < this.bucketArr.length; i++) {
+      let currentItem = this.bucketArr[i];
+      if (currentItem.size() > 0) {
+        for (let f = 0; f < currentItem.size(); f++) {
+          array.push(currentItem.getNode(f).value);
+        }
+      }
+    }
+    return array;
+  }
+
+  entries() {
+    let array = [];
+    for (let i = 0; i < this.bucketArr.length; i++) {
+      let currentItem = this.bucketArr[i];
+      if (currentItem.size() > 0) {
+        for (let f = 0; f < currentItem.size(); f++) {
+          let itemArr = [];
+          itemArr.push(
+            currentItem.getNode(f).key,
+            currentItem.getNode(f).value,
+          );
+          array.push(itemArr);
+        }
+      }
+    }
+    return array;
+  }
+
+  printArrayVisualizer() {
     this.bucketArr.forEach((bucket, index) => {
       console.log(`Bucket ${index}: ${bucket.toString()}`);
     });
