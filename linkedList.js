@@ -39,7 +39,7 @@ class LinkedList {
 
   head() {
     if (this.#head === null) return undefined;
-    return this.#head.value;
+    return this.#head.key;
   }
 
   at(n) {
