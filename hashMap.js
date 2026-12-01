@@ -1,4 +1,4 @@
-import LinkedList from "./linkedList";
+import LinkedList from "./linkedList.js";
 
 class HashMap {
   capacity = 16;
@@ -26,7 +26,26 @@ class HashMap {
   set(key, value) {
     let hash = this.hash(key);
 
-    let newNode = new LinkedList(key, value);
+    let index = this.bucketArr.findIndex((bucket) => bucket.hash === hash);
+    if (index !== -1) {
+      let linkedList = this.bucketArr[index];
+      if (linkedList.contains(key) === undefined) {
+        linkedList.append(key, value);
+      } else {
+        let currentItemIndex = linkedList.findIndex(key);
+        linkedList.removeAt(currentItemIndex);
+        linkedList.append(key, value);
+      }
+    } else {
+      for (let i = 0; i < this.capacity; i++) {
+        if (this.bucketArr[i].hash === null) {
+          let linkedList = this.bucketArr[i];
+          linkedList.updateHash(hash);
+          linkedList.append(key, value);
+          return;
+        }
+      }
+    }
   }
 
   growBucketArr() {
