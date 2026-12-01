@@ -86,24 +86,24 @@ test("Updating an existing key does not increase the HashMap length", () => {
 });
 
 // tests for the clear() method
-test.skip("Removes all entries currently in the HashMap", () => {
+test("Removes all entries currently in the HashMap", () => {
   hashMap.clear();
   expect(hashMap.length()).toBe(0);
 });
-test.skip("After using clear() the hashMap still functions as intended", () => {
+test("After using clear() the hashMap still functions as intended", () => {
   hashMap.clear();
   hashMap.set("Dan", "Nascimento");
   expect(hashMap.has("Dan")).toBe(true);
   expect(hashMap.get("Dan")).toBe("Nascimento");
 });
-test.skip("Can clear an already empty HashMap", () => {
+test("Can clear an already empty HashMap", () => {
   hashMap.clear();
   hashMap.clear();
   expect(hashMap.length()).toBe(0);
 });
 
 // tests for the keys() method
-test.skip("Returns an array containing all stored keys currently in the HashMap", () => {
+test("Returns an array containing all stored keys currently in the HashMap", () => {
   expect(hashMap.keys()).toEqual(
     expect.arrayContaining(["Dan", "Nic", "Wren", "Danielle", "Mike", "Steve"]),
   );
@@ -111,7 +111,7 @@ test.skip("Returns an array containing all stored keys currently in the HashMap"
 });
 
 // tests for the values() method
-test.skip("Returns an array containing all stored values currently in the HashMap", () => {
+test("Returns an array containing all stored values currently in the HashMap", () => {
   expect(hashMap.values()).toEqual(
     expect.arrayContaining(["Nascimento", "Benisson", "Smallhorn"]),
   );
@@ -128,7 +128,7 @@ test.skip("Returns an array containing all stored values currently in the HashMa
 });
 
 // tests for the entries() method
-test.skip("Returns an array containing individual arrays for each stored key-values pairs currently in the HashMap", () => {
+test("Returns an array containing individual arrays for each stored key-values pairs currently in the HashMap", () => {
   expect(hashMap.entries()).toEqual(
     expect.arrayContaining([
       ["Dan", "Nascimento"],
@@ -142,7 +142,7 @@ test.skip("Returns an array containing individual arrays for each stored key-val
   expect(hashMap.entries()).toHaveLength(6);
 });
 
-test.skip("Returns an empty array when the HashMap is empty", () => {
+test("Returns an empty array when the HashMap is empty", () => {
   hashMap.clear();
 
   expect(hashMap.keys()).toEqual([]);
