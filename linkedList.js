@@ -12,15 +12,15 @@ class LinkedList {
     return current;
   }
 
-  append(value) {
+  append(key, value) {
     let tail = this.tail();
-    if (tail === undefined) this.#head = new Node(value);
-    else tail.next = new Node(value);
+    if (tail === undefined) this.#head = new Node(key, value);
+    else tail.next = new Node(key, value);
   }
 
-  prepend(value) {
+  prepend(key, value) {
     let oldHead = this.#head;
-    this.#head = new Node(value);
+    this.#head = new Node(key, value);
     this.#head.next = oldHead;
   }
 
@@ -51,10 +51,10 @@ class LinkedList {
     return currentNode.value;
   }
 
-  contains(value) {
+  contains(key) {
     let current = this.#head;
     while (current !== null) {
-      if (current.value === value) return true;
+      if (current.value === key) return true;
       else {
         current = current.next;
       }
@@ -62,11 +62,11 @@ class LinkedList {
     }
   }
 
-  findIndex(value) {
+  findIndex(key) {
     let count = 0;
     let current = this.#head;
     while (current !== null) {
-      if (current.value === value) {
+      if (current.value === key) {
         return count;
       } else {
         count++;
